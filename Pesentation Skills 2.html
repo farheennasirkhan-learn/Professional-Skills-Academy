@@ -1,0 +1,279 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Idea, One Slide — Presentation Skills</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --glow: rgba(37, 99, 235, 0.15);
+    --wrong: #ef4444;
+    --wrong-soft: #fef2f2;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 52px 24px; overflow-x: hidden;
+  }
+
+  .slide { max-width: 1080px; width: 100%; }
+
+  /* ─── HEADER ─── */
+  .head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+  .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; opacity: 0; animation: fadeDown 0.8s ease 0.1s forwards; }
+  h1 { font-size: 44px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin: 0 0 12px; color: var(--headline); opacity: 0; animation: fadeDown 0.8s ease 0.25s forwards; }
+  .sub { font-size: 16px; color: var(--body); line-height: 1.5; margin: 0; opacity: 0; animation: fadeDown 0.8s ease 0.4s forwards; }
+  .sub .scene-where { color: var(--headline); font-weight: 700; }
+
+  /* ─── SPLIT ─── */
+  .split { display: flex; gap: 24px; align-items: stretch; margin-bottom: 22px; }
+  .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+  /* MOCK SLIDE */
+  .mock {
+    position: relative; background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 18px 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,0.18);
+    opacity: 0; animation: rise 0.7s ease 0.55s both;
+  }
+  .mock-num { position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 800; color: #cbd5e1; }
+
+  .hot { border-radius: 8px; cursor: pointer; outline: none; transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease; position: relative; }
+  .mock.has-focus .hot:not(.fault) { opacity: 0.45; }
+  .hot.fault { background: var(--wrong-soft); box-shadow: 0 0 0 2px var(--wrong); }
+  .hot.fault::after {
+    content: '!'; position: absolute; top: -9px; left: -9px;
+    width: 18px; height: 18px; border-radius: 50%; background: var(--wrong); color: #fff;
+    font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+
+  .title { font-size: 15px; font-weight: 800; color: var(--headline); padding: 6px 8px; margin-bottom: 8px; }
+
+  .diagram { padding: 6px; margin-bottom: 8px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .dbox { fill: #eef2f7; stroke: #cbd5e1; stroke-width: 1; }
+  .dline { stroke: #94a3b8; stroke-width: 1; }
+
+  .bullets { list-style: disc; padding: 6px 8px 6px 26px; margin: 0 0 8px; }
+  .bullets li { font-size: 9px; color: var(--body); line-height: 1.5; }
+
+  .appendix { font-size: 9px; color: #94a3b8; font-style: italic; padding: 5px 8px; text-align: right; }
+
+  /* VP MESSAGE */
+  .msg {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px 18px; opacity: 0; animation: rise 0.7s ease 0.7s both;
+  }
+  .msg-from { font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; }
+  .bubble { background: #fff; border: 1px solid var(--border); border-radius: 12px; border-top-left-radius: 3px; padding: 12px 14px; font-size: 13.5px; color: var(--headline); line-height: 1.5; }
+  .backfoot { font-size: 12.5px; color: var(--wrong); font-weight: 600; margin: 10px 0 0; }
+
+  /* DIAGNOSIS PANEL */
+  .diag {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 26px 28px; flex: 1; display: flex; flex-direction: column; justify-content: center;
+    opacity: 0; animation: rise 0.7s ease 0.7s both; min-height: 200px;
+    transition: opacity 0.4s ease;
+  }
+  .diag.muted .diag-text { opacity: 0.85; }
+  .diag-scene { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--primary); margin-bottom: 16px; }
+  .diag-label { font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; transition: color 0.3s ease; }
+  .diag.problem .diag-label { color: var(--wrong); }
+  .diag.principle .diag-label { color: var(--primary); }
+  .diag-text { font-size: 16px; color: var(--body); line-height: 1.65; margin: 0; transition: opacity 0.3s ease; }
+  .diag-text strong { color: var(--headline); font-weight: 700; }
+  .hint { font-size: 12.5px; color: #94a3b8; margin: 16px 0 0; }
+
+  /* ─── STANDARD BANNER ─── */
+  .standard {
+    display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center;
+    background: linear-gradient(115deg, #2563eb, #60a5fa); color: #fff;
+    border-radius: 16px; padding: 18px 24px; font-size: 18px; font-weight: 800; letter-spacing: -0.01em;
+    box-shadow: 0 14px 30px -8px var(--glow);
+    opacity: 0; animation: rise 0.7s cubic-bezier(0.34,1.56,0.64,1) 1.0s both;
+  }
+  .standard svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 820px) {
+    h1 { font-size: 31px; }
+    .split { flex-direction: column; }
+    .diag { min-height: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .eyebrow, h1, .sub, .mock, .msg, .diag, .standard { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+
+    <div class="head">
+      <span class="eyebrow">Section 3 · Slide design</span>
+      <h1>One idea, one slide</h1>
+      <p class="sub"><span class="scene-where">Pre-sales demo, financial services client.</span> A deck goes over the night before — and slide 6 does the damage. Hover it to see why.</p>
+    </div>
+
+    <div class="split">
+
+      <div class="col">
+        <div class="mock has-focus" id="mock">
+          <div class="mock-num">SLIDE 6</div>
+
+          <div class="hot title fault" data-key="title" tabindex="0" role="button" aria-label="The title">System Architecture Overview</div>
+
+          <div class="hot diagram" data-key="diagram" tabindex="0" role="button" aria-label="The diagram">
+            <svg viewBox="0 0 360 150" aria-hidden="true">
+              <defs><marker id="ah" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#94a3b8" stroke-width="1"></path></marker></defs>
+              <g>
+                <rect class="dbox" x="8" y="10" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="78" y="26" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="150" y="8" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="222" y="24" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="294" y="10" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="18" y="64" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="92" y="58" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="164" y="70" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="236" y="60" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="300" y="72" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="40" y="116" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="130" y="120" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="220" y="116" width="44" height="22" rx="4"></rect>
+                <rect class="dbox" x="300" y="120" width="40" height="22" rx="4"></rect>
+              </g>
+              <g marker-end="url(#ah)">
+                <line class="dline" x1="52" y1="21" x2="78" y2="34"></line>
+                <line class="dline" x1="122" y1="34" x2="150" y2="22"></line>
+                <line class="dline" x1="194" y1="20" x2="222" y2="32"></line>
+                <line class="dline" x1="266" y1="34" x2="294" y2="22"></line>
+                <line class="dline" x1="40" y1="32" x2="40" y2="64"></line>
+                <line class="dline" x1="114" y1="48" x2="114" y2="58"></line>
+                <line class="dline" x1="172" y1="30" x2="186" y2="70"></line>
+                <line class="dline" x1="258" y1="46" x2="258" y2="60"></line>
+                <line class="dline" x1="62" y1="86" x2="40" y2="116"></line>
+                <line class="dline" x1="136" y1="80" x2="152" y2="120"></line>
+                <line class="dline" x1="208" y1="92" x2="220" y2="116"></line>
+                <line class="dline" x1="322" y1="94" x2="320" y2="120"></line>
+                <line class="dline" x1="300" y1="83" x2="186" y2="81"></line>
+                <line class="dline" x1="174" y1="131" x2="220" y2="127"></line>
+              </g>
+            </svg>
+          </div>
+
+          <ul class="hot bullets" data-key="bullets" tabindex="0" role="button" aria-label="The bullet points">
+            <li>Scalability</li>
+            <li>Low latency &amp; high throughput across distributed nodes with fault tolerance</li>
+            <li>Cloud-native</li>
+          </ul>
+
+          <div class="hot appendix" data-key="appendix" tabindex="0" role="button" aria-label="The appendix note">See Appendix B for detail</div>
+        </div>
+
+        <div class="msg">
+          <div class="msg-from">Client's VP of Engineering · that morning</div>
+          <div class="bubble">"I have no idea what they're proposing. Let's make sure we ask a lot of questions in the meeting."</div>
+          <p class="backfoot">The FDE walks in already on the back foot.</p>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="diag problem" id="diag">
+          <div class="diag-scene">What's wrong here?</div>
+          <div class="diag-label" id="diag-label">The vague title</div>
+          <p class="diag-text" id="diag-text"><strong>“System Architecture Overview” is a topic, not an idea.</strong> It tells the client nothing about what to think or what to do.</p>
+          <p class="hint" id="hint" style="display: none;">Hover or tap a part of slide 6 to see the fault.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="standard">
+      The standard: one idea per slide, as clear as a newspaper headline
+      <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </div>
+
+  </div>
+
+<script>
+  (function () {
+    var KEYS = ['title', 'diagram', 'bullets', 'appendix'];
+    var FAULTS = {
+      title:    { label: 'The vague title', text: "<strong>“System Architecture Overview” is a topic, not an idea.</strong> It tells the client nothing about what to think or what to do." },
+      diagram:  { label: 'The diagram', text: "A 14-box diagram with arrows going in six directions. <strong>The client has to decode it</strong> instead of getting the point." },
+      bullets:  { label: 'The bullets', text: "Three bullet points in 10pt font. <strong>If they can't skim it, they won't read it.</strong>" },
+      appendix: { label: 'The appendix note', text: "“See Appendix B for detail.” <strong>A footnote that admits the slide couldn't stand on its own.</strong>" }
+    };
+    var DEFAULT = { label: 'The principle', text: "Every element on a slide is either helping the client think clearly or making them work harder. <strong>If a slide requires effort to understand, it has already failed.</strong>" };
+
+    var mock = document.getElementById('mock');
+    var diag = document.getElementById('diag');
+    var dLabel = document.getElementById('diag-label');
+    var dText = document.getElementById('diag-text');
+    var hint = document.getElementById('hint');
+    var cards = Array.prototype.slice.call(mock.querySelectorAll('.hot'));
+    var pinned = null, auto = null, idle = null, reset = null, i = 0;
+
+    function show(key) {
+      cards.forEach(function (c) { c.classList.toggle('fault', c.dataset.key === key); });
+      mock.classList.add('has-focus');
+      diag.classList.remove('principle', 'muted'); diag.classList.add('problem');
+      dLabel.textContent = FAULTS[key].label;
+      dText.innerHTML = FAULTS[key].text;
+      hint.style.display = 'none';
+    }
+    function hide() {
+      cards.forEach(function (c) { c.classList.remove('fault'); });
+      mock.classList.remove('has-focus');
+      diag.classList.remove('problem'); diag.classList.add('principle', 'muted');
+      dLabel.textContent = DEFAULT.label;
+      dText.innerHTML = DEFAULT.text;
+      hint.style.display = '';
+    }
+    function tick() { show(KEYS[i % KEYS.length]); i++; }
+    function startAuto() { if (pinned) return; stopAuto(); auto = setInterval(tick, 2800); }
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    function scheduleResume() { clearTimeout(idle); idle = setTimeout(startAuto, 5000); }
+
+    cards.forEach(function (card) {
+      var key = card.dataset.key;
+      function enter() { clearTimeout(reset); clearTimeout(idle); stopAuto(); show(key); }
+      function leave() {
+        if (pinned) { show(pinned); return; }
+        reset = setTimeout(function () { hide(); scheduleResume(); }, 150);
+      }
+      function activate() {
+        if (pinned === key) { pinned = null; show(key); scheduleResume(); }
+        else { pinned = key; stopAuto(); clearTimeout(idle); show(key); }
+      }
+      card.addEventListener('mouseenter', enter);
+      card.addEventListener('focus', enter);
+      card.addEventListener('mouseleave', leave);
+      card.addEventListener('blur', leave);
+      card.addEventListener('click', activate);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+
+    setTimeout(startAuto, 1900);
+  })();
+</script>
+
+</body></html>

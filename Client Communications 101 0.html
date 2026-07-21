@@ -1,0 +1,311 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What You'll Walk Away With</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+    --glow: rgba(37, 99, 235, 0.15);
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+    --muted: #94a3b8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    line-height: 1.6;
+  }
+
+  .deck { width: 100%; max-width: 1080px; }
+
+  /* ─── SECTION HEADER ─── */
+  .head { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+  .label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--primary); margin-bottom: 16px;
+    opacity: 0; animation: fadeDown 0.8s ease 0.1s both;
+  }
+  .label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+  .headline {
+    font-size: 42px; font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.1; color: var(--headline); margin: 0 0 16px;
+    opacity: 0; animation: fadeDown 0.8s ease 0.25s both;
+  }
+  .sub { font-size: 17px; color: var(--body); line-height: 1.6; margin: 0; opacity: 0; animation: fadeDown 0.8s ease 0.4s both; }
+  .sub .accent { color: var(--headline); font-weight: 600; }
+
+  /* ─── SPLIT LAYOUT ─── */
+  .split { display: flex; gap: 40px; align-items: flex-start; }
+  .split-sticky { flex: 1; position: sticky; top: 20px; opacity: 0; animation: scaleIn 0.7s ease 0.55s both; }
+  .split-scroll { flex: 1.2; }
+
+  /* Left visual index */
+  .index-stage {
+    position: relative; border-radius: 24px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+    border: 1px solid var(--border);
+    min-height: 320px; padding: 36px;
+    display: flex; flex-direction: column; justify-content: center;
+    overflow: hidden;
+  }
+  .index-ghost { position: absolute; top: -30px; right: -20px; font-size: 220px; font-weight: 900; color: rgba(37,99,235,0.06); line-height: 1; letter-spacing: -0.05em; transition: 0.4s ease; user-select: none; }
+  .index-icon {
+    width: 72px; height: 72px; border-radius: 20px; background: var(--primary);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+    box-shadow: 0 14px 30px -8px var(--glow); position: relative; z-index: 2;
+  }
+  .index-icon svg { width: 34px; height: 34px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .index-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); margin-bottom: 8px; position: relative; z-index: 2; }
+  .index-tag { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: var(--headline); position: relative; z-index: 2; }
+  .index-meta { font-size: 14px; color: var(--body); margin-top: 12px; position: relative; z-index: 2; }
+
+  .index-swap { transition: opacity 0.4s ease, transform 0.4s ease; }
+  .index-stage.swapping .index-swap { opacity: 0; transform: translateY(8px); }
+
+  /* Right station list */
+  .stations { position: relative; }
+  .stations::before { content: ''; position: absolute; left: 23px; top: 26px; bottom: 26px; width: 3px; background: var(--border); border-radius: 3px; }
+
+  .station {
+    position: relative; display: flex; align-items: flex-start; gap: 20px;
+    padding: 14px 16px 14px 0; cursor: pointer; outline: none; border-radius: 14px;
+    transition: opacity 350ms ease, transform 350ms ease, filter 350ms ease;
+  }
+  .stations.has-active .station:not(.active) { opacity: 0.5; filter: saturate(0.55) blur(1px); }
+  .station.active { transform: translateX(2px); }
+
+  .marker {
+    flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%;
+    background: #fff; border: 3px solid #9ca3af;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: var(--muted);
+    position: relative; z-index: 2;
+    transition: all 0.35s cubic-bezier(0.25,0.8,0.25,1);
+  }
+  .station.active .marker {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    transform: scale(1.15); box-shadow: 0 0 0 5px rgba(37,99,235,0.2);
+  }
+
+  .st-body { padding-top: 3px; }
+  .st-title { font-size: 16px; font-weight: 800; color: var(--headline); margin-bottom: 4px; letter-spacing: -0.01em; transition: color 0.3s ease; }
+  .station.active .st-title { color: var(--primary); }
+  .st-text { font-size: 14.5px; color: var(--body); line-height: 1.55; }
+
+  .pin-dot {
+    position: absolute; top: 16px; right: 8px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary); box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+    opacity: 0; transform: scale(0.4); transition: opacity 250ms ease, transform 250ms ease;
+  }
+  .station.pinned .pin-dot { opacity: 1; transform: scale(1); }
+
+  /* ─── FOOTER BAND ─── */
+  .band {
+    position: relative; margin-top: 36px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px 26px 20px 28px;
+    display: flex; align-items: center; gap: 16px; overflow: hidden;
+    opacity: 0; animation: fadeDown 0.8s ease 1.15s both;
+  }
+  .band::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--primary); }
+  .band-mark { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; background: rgba(37,99,235,0.1); display: flex; align-items: center; justify-content: center; animation: breathe 3.4s ease-in-out infinite; }
+  .band-mark svg { width: 19px; height: 19px; stroke: var(--primary); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .band-text { font-size: 15px; color: var(--headline); font-weight: 500; line-height: 1.5; }
+  .band-text strong { font-weight: 800; }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scaleIn  { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
+  @keyframes breathe  { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37,99,235,0); } 50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(37,99,235,0.08); } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .headline { font-size: 34px; }
+    .split { flex-direction: column; }
+    .split-sticky { position: relative; top: 0; width: 100%; }
+    .index-stage { min-height: 220px; }
+  }
+  @media (max-width: 540px) {
+    body { padding: 40px 18px; }
+    .headline { font-size: 30px; }
+    .band { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="deck">
+
+    <div class="head">
+      <span class="label"><span class="dot"></span>Introduction · Session roadmap</span>
+      <h1 class="headline">What you'll walk away with</h1>
+      <p class="sub"><span class="accent">We're treating email etiquette, status reporting, and managing expectations as one integrated skill:</span> how an FDE controls the narrative with a client.</p>
+    </div>
+
+    <div class="split">
+
+      <div class="split-sticky">
+        <div class="index-stage" id="stage">
+          <div class="index-ghost index-swap" id="ghost">03</div>
+          <div class="index-icon index-swap" aria-hidden="true">
+            <svg id="stage-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div class="index-eyebrow index-swap" id="stage-eyebrow">Deliverable 03</div>
+          <div class="index-tag index-swap" id="stage-tag">Hard conversations</div>
+          <div class="index-meta index-swap" id="stage-meta">Delays, scope creep, client-side blockers.</div>
+        </div>
+      </div>
+
+      <div class="split-scroll">
+        <div class="stations has-active" id="stations" role="list">
+
+          <div class="station" role="listitem button" tabindex="0" aria-pressed="false" data-eyebrow="Deliverable 01" data-tag="Email framework" data-meta="Apply it from your very first message." data-icon="mail">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <div class="marker">01</div>
+            <div class="st-body">
+              <div class="st-title">A 5-principle email framework</div>
+              <div class="st-text">A 5-principle framework for client email they can apply immediately.</div>
+            </div>
+          </div>
+
+          <div class="station" role="listitem button" tabindex="0" aria-pressed="false" data-eyebrow="Deliverable 02" data-tag="STATUS structure" data-meta="A format you can use from engagement one." data-icon="status">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <div class="marker">02</div>
+            <div class="st-body">
+              <div class="st-title">The STATUS reporting structure</div>
+              <div class="st-text">The STATUS structure for weekly reporting, a format they can use from their first engagement.</div>
+            </div>
+          </div>
+
+          <div class="station active" role="listitem button" tabindex="0" aria-pressed="false" data-eyebrow="Deliverable 03" data-tag="Hard conversations" data-meta="Delays, scope creep, client-side blockers." data-icon="talk">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <div class="marker">03</div>
+            <div class="st-body">
+              <div class="st-title">The three hardest conversations</div>
+              <div class="st-text">A clear approach to the three hardest client conversations: delays, scope creep, and client-side blockers.</div>
+            </div>
+          </div>
+
+          <div class="station" role="listitem button" tabindex="0" aria-pressed="false" data-eyebrow="Deliverable 04" data-tag="Roleplay reps" data-meta="Practice the pressure before it's real." data-icon="reps">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <div class="marker">04</div>
+            <div class="st-body">
+              <div class="st-title">Three roleplay reps under pressure</div>
+              <div class="st-text">Three roleplay reps to practice under real pressure before facing these situations with an actual client.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="band">
+      <div class="band-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"></path></svg>
+      </div>
+      <div class="band-text">Every concept comes with a real scenario, and for each one we'll look at <strong>what a weak response looks like and what a strong one looks like.</strong></div>
+    </div>
+
+  </div>
+
+<script>
+  (function () {
+    const wrap = document.getElementById('stations');
+    const stations = Array.from(wrap.querySelectorAll('.station'));
+    const stage = document.getElementById('stage');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const icons = {
+      mail:   '<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><polyline points="4 7 12 13 20 7"></polyline>',
+      status: '<rect x="4" y="3" width="16" height="18" rx="2"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>',
+      talk:   '<path d="M21 15a2 2 0 0 1-2 2H8l-4 3V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"></path>',
+      reps:   '<polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path>'
+    };
+    const ghostEl = document.getElementById('ghost');
+    const iconEl = document.getElementById('stage-icon');
+    const eyebrowEl = document.getElementById('stage-eyebrow');
+    const tagEl = document.getElementById('stage-tag');
+    const metaEl = document.getElementById('stage-meta');
+
+    let idx = 0, pinned = false;
+    let cycleTimer = null, resumeTimer = null, resetTimer = null;
+
+    function paintStage(st, n) {
+      stage.classList.add('swapping');
+      setTimeout(() => {
+        ghostEl.textContent = String(n + 1).padStart(2, '0');
+        iconEl.innerHTML = icons[st.dataset.icon] || icons.mail;
+        eyebrowEl.textContent = st.dataset.eyebrow;
+        tagEl.textContent = st.dataset.tag;
+        metaEl.textContent = st.dataset.meta;
+        stage.classList.remove('swapping');
+      }, 200);
+    }
+
+    function setActive(i) {
+      idx = i;
+      wrap.classList.add('has-active');
+      stations.forEach((s, j) => {
+        const on = j === i;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-pressed', (on && pinned) ? 'true' : 'false');
+      });
+      paintStage(stations[i], i);
+    }
+    function startCycle() {
+      if (reduceMotion || pinned) return;
+      stopCycle();
+      cycleTimer = setInterval(() => setActive((idx + 1) % stations.length), 3000);
+    }
+    function stopCycle() { clearInterval(cycleTimer); cycleTimer = null; }
+    function pauseForUser() { stopCycle(); clearTimeout(resumeTimer); }
+    function scheduleResume() { if (pinned) return; clearTimeout(resumeTimer); resumeTimer = setTimeout(startCycle, 5000); }
+
+    stations.forEach((st, i) => {
+      const focusIn = () => { if (pinned) return; clearTimeout(resetTimer); pauseForUser(); setActive(i); };
+      const focusOut = () => { if (pinned) return; resetTimer = setTimeout(scheduleResume, 150); };
+      st.addEventListener('mouseenter', focusIn);
+      st.addEventListener('focus', focusIn);
+      st.addEventListener('mouseleave', focusOut);
+      st.addEventListener('blur', focusOut);
+
+      const toggle = () => {
+        if (pinned && st.classList.contains('active')) {
+          pinned = false; st.classList.remove('pinned'); setActive(i); scheduleResume();
+        } else {
+          pinned = true; stopCycle(); clearTimeout(resumeTimer);
+          stations.forEach(s => s.classList.remove('pinned'));
+          st.classList.add('pinned'); setActive(i);
+        }
+      };
+      st.addEventListener('click', toggle);
+      st.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    setActive(0);
+    if (!reduceMotion) setTimeout(startCycle, 3000);
+  })();
+</script>
+
+</body></html>

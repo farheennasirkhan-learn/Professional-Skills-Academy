@@ -1,0 +1,198 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Difficult Conversations — PAUSE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  /* Scoped under .dc-slide — safe to embed in Articulate Rise. */
+  .dc-slide {
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+    --muted: #94a3b8;
+    --rail: #e5e7eb;
+
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--body); line-height: 1.6;
+    max-width: 1120px; min-height: 600px; margin: 0 auto; width: 100%;
+    padding: 56px 40px 64px; box-sizing: border-box; -webkit-font-smoothing: antialiased;
+  }
+  .dc-slide *, .dc-slide *::before, .dc-slide *::after { box-sizing: border-box; }
+
+  /* ── Header ── */
+  .dc-slide .dc-header { text-align: center; max-width: 800px; margin: 0 auto 44px; }
+  .dc-slide .dc-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 12px; opacity: 0; animation: dc-fadeDown 0.7s ease 0.1s both; }
+  .dc-slide .dc-headline { font-size: 38px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--headline); margin: 0 0 14px; opacity: 0; animation: dc-fadeDown 0.7s ease 0.22s both; }
+  .dc-slide .dc-lead { font-size: 16px; color: var(--body); margin: 0 auto; opacity: 0; animation: dc-fadeDown 0.7s ease 0.34s both; }
+
+  /* ── Flow ── */
+  .dc-slide .dc-flow { max-width: 1000px; margin: 0 auto; }
+  .dc-slide .dc-rail { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); height: 64px; margin-bottom: 18px; }
+  .dc-slide .dc-track { position: absolute; top: 50%; left: 10%; right: 10%; height: 4px; transform: translateY(-50%); background: var(--rail); border-radius: 4px; z-index: 0; }
+  .dc-slide .dc-track-fill { position: absolute; top: 50%; left: 10%; width: 0; height: 4px; transform: translateY(-50%); background: var(--primary); border-radius: 4px; z-index: 1; transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .dc-slide .dc-dot { position: absolute; top: 50%; left: 10%; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); transform: translate(-50%, -50%); box-shadow: 0 0 0 4px #fff, 0 0 14px rgba(37,99,235,0.5); z-index: 2; transition: left 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .dc-slide .dc-mk-wrap { display: flex; align-items: center; justify-content: center; position: relative; z-index: 3; }
+  .dc-slide .dc-marker {
+    width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 3px solid var(--rail);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 900; color: var(--muted);
+    cursor: pointer; transition: all 0.4s ease;
+    opacity: 0; animation: dc-scaleIn 0.5s ease both;
+  }
+  .dc-slide .dc-mk-wrap:nth-child(3) .dc-marker { animation-delay: 0.5s; }
+  .dc-slide .dc-mk-wrap:nth-child(4) .dc-marker { animation-delay: 0.58s; }
+  .dc-slide .dc-mk-wrap:nth-child(5) .dc-marker { animation-delay: 0.66s; }
+  .dc-slide .dc-mk-wrap:nth-child(6) .dc-marker { animation-delay: 0.74s; }
+  .dc-slide .dc-mk-wrap:nth-child(7) .dc-marker { animation-delay: 0.82s; }
+  .dc-slide .dc-marker:not(.dc-on) { animation: dc-scaleIn 0.5s ease both, dc-breathe 3.6s ease-in-out 1.6s infinite; }
+  .dc-slide .dc-marker.dc-on { background: var(--primary); border-color: var(--primary); color: #fff; transform: scale(1.14); box-shadow: 0 0 0 6px rgba(37,99,235,0.16); }
+
+  /* ── Cards ── */
+  .dc-slide .dc-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .dc-slide .dc-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
+    text-align: center; cursor: pointer; outline: none; position: relative;
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+    opacity: 0; animation: dc-scaleIn 0.5s ease both;
+  }
+  .dc-slide .dc-card:nth-child(1) { animation-delay: 0.56s; }
+  .dc-slide .dc-card:nth-child(2) { animation-delay: 0.64s; }
+  .dc-slide .dc-card:nth-child(3) { animation-delay: 0.72s; }
+  .dc-slide .dc-card:nth-child(4) { animation-delay: 0.80s; }
+  .dc-slide .dc-card:nth-child(5) { animation-delay: 0.88s; }
+  .dc-slide .dc-card-text { font-size: 14px; line-height: 1.45; color: var(--body); font-weight: 500; margin: 0; }
+  .dc-slide .dc-card.dc-soft { opacity: 0.55; }
+  .dc-slide .dc-card.dc-on {
+    background: #fff; border-color: var(--primary); transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 18px 32px -12px rgba(37, 99, 235, 0.24); opacity: 1;
+  }
+  .dc-slide .dc-card.dc-on .dc-card-text { color: var(--headline); font-weight: 600; }
+  .dc-slide .dc-card.dc-pinned::after { content: 'Pinned'; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--primary); background: #eff6ff; border: 1px solid #bfdbfe; padding: 3px 8px; border-radius: 999px; }
+  .dc-slide .dc-card:focus-visible { box-shadow: 0 0 0 3px rgba(37,99,235,0.35); }
+
+  /* ── Closing ── */
+  .dc-slide .dc-close { max-width: 800px; margin: 40px auto 0; text-align: center; font-size: 18px; font-weight: 700; color: var(--headline); line-height: 1.55; opacity: 0; animation: dc-fadeDown 0.7s ease 1s both; }
+  .dc-slide .dc-close .dc-soft-t { color: var(--body); font-weight: 400; }
+  .dc-slide .dc-close .dc-hi { color: var(--primary); }
+
+  @keyframes dc-fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes dc-scaleIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes dc-breathe { 0%,100% { box-shadow: 0 0 0 0 rgba(148,163,184,0); } 50% { box-shadow: 0 0 0 5px rgba(148,163,184,0.16); } }
+
+  @media (max-width: 540px) {
+    .dc-slide { padding: 40px 16px 48px; }
+    .dc-slide .dc-headline { font-size: 28px; }
+    .dc-slide .dc-rail { display: none; }
+    .dc-slide .dc-cards { grid-template-columns: 1fr; gap: 12px; }
+    .dc-slide .dc-card { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 14px; text-align: left; }
+    .dc-slide .dc-card::before { content: attr(data-letter); font-size: 22px; font-weight: 900; color: var(--muted); }
+    .dc-slide .dc-card.dc-on::before { color: var(--primary); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-slide *, .dc-slide *::before, .dc-slide *::after { animation: none !important; transition: none !important; }
+    .dc-slide .dc-label, .dc-slide .dc-headline, .dc-slide .dc-lead, .dc-slide .dc-marker, .dc-slide .dc-card, .dc-slide .dc-close { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="dc-slide">
+
+  <div class="dc-header">
+    <span class="dc-label">Difficult Conversations · 11</span>
+    <h1 class="dc-headline">PAUSE: Stay Composed When It Heats Up</h1>
+    <p class="dc-lead">When a conversation turns emotional, your regulation sets the temperature for the room.</p>
+  </div>
+
+  <div class="dc-flow">
+    <div class="dc-rail">
+      <div class="dc-track" aria-hidden="true"></div>
+      <div class="dc-track-fill" id="dc-fill" aria-hidden="true" style="width: 80%;"></div>
+      <div class="dc-dot" id="dc-dot" aria-hidden="true" style="left: 90%;"></div>
+      <div class="dc-mk-wrap"><div class="dc-marker" data-i="0" aria-hidden="true">P</div></div>
+      <div class="dc-mk-wrap"><div class="dc-marker" data-i="1" aria-hidden="true">A</div></div>
+      <div class="dc-mk-wrap"><div class="dc-marker" data-i="2" aria-hidden="true">U</div></div>
+      <div class="dc-mk-wrap"><div class="dc-marker" data-i="3" aria-hidden="true">S</div></div>
+      <div class="dc-mk-wrap"><div class="dc-marker dc-on" data-i="4" aria-hidden="true">E</div></div>
+    </div>
+
+    <div class="dc-cards">
+      <div class="dc-card dc-soft" data-i="0" data-letter="P" tabindex="0" role="button" aria-label="P — Pause. One breath before you respond.">
+        <p class="dc-card-text">Pause. One breath before you respond.</p>
+      </div>
+      <div class="dc-card dc-soft" data-i="1" data-letter="A" tabindex="0" role="button" aria-label="A — Acknowledge the emotion, theirs and yours.">
+        <p class="dc-card-text">Acknowledge the emotion, theirs and yours.</p>
+      </div>
+      <div class="dc-card dc-soft" data-i="2" data-letter="U" tabindex="0" role="button" aria-label="U — Understand the real concern under the heat.">
+        <p class="dc-card-text">Understand the real concern under the heat.</p>
+      </div>
+      <div class="dc-card dc-soft" data-i="3" data-letter="S" tabindex="0" role="button" aria-label="S — Slow the pace. Lower your volume, not your clarity.">
+        <p class="dc-card-text">Slow the pace. Lower your volume, not your clarity.</p>
+      </div>
+      <div class="dc-card dc-on" data-i="4" data-letter="E" tabindex="0" role="button" aria-label="E — Engage the issue, never the person.">
+        <p class="dc-card-text">Engage the issue, never the person.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="dc-close">You cannot control whether the other person escalates. <span class="dc-hi">You can control whether you join them.</span></p>
+
+</div>
+
+<script>
+  (function () {
+    var slide = document.querySelector('.dc-slide');
+    var markers = Array.prototype.slice.call(slide.querySelectorAll('.dc-marker'));
+    var cards = Array.prototype.slice.call(slide.querySelectorAll('.dc-card'));
+    var fill = slide.querySelector('#dc-fill');
+    var dot = slide.querySelector('#dc-dot');
+    var n = cards.length;
+    var pinned = -1, idx = 0, cycleTimer = null, idleTimer = null, resetTimer = null;
+
+    function moveIndicator(i) {
+      dot.style.left = ((i + 0.5) / n * 100) + '%';
+      fill.style.width = (80 * (i / (n - 1))) + '%';
+    }
+    function focusIndex(i) {
+      markers.forEach(function (m, k) { m.classList.toggle('dc-on', k === i); });
+      cards.forEach(function (c, k) { c.classList.toggle('dc-on', k === i); c.classList.toggle('dc-soft', k !== i); });
+      moveIndicator(i);
+    }
+    function clearFocus() {
+      markers.forEach(function (m) { m.classList.remove('dc-on'); });
+      cards.forEach(function (c) { c.classList.remove('dc-on', 'dc-soft'); });
+      dot.style.left = '10%'; fill.style.width = '0';
+    }
+    function stopCycle() { clearInterval(cycleTimer); cycleTimer = null; }
+    function startCycle() { stopCycle(); cycleTimer = setInterval(function () { if (pinned > -1) return; focusIndex(idx % n); idx++; }, 3000); }
+    function scheduleResume() { clearTimeout(idleTimer); idleTimer = setTimeout(function () { if (pinned < 0) startCycle(); }, 5000); }
+    function enter(i) { if (pinned > -1) return; clearTimeout(resetTimer); stopCycle(); idx = i + 1; focusIndex(i); }
+    function leave() { if (pinned > -1) return; resetTimer = setTimeout(function () { if (pinned < 0) { clearFocus(); scheduleResume(); } }, 150); }
+    function pin(i) {
+      if (pinned === i) { pinned = -1; cards[i].classList.remove('dc-pinned'); clearFocus(); scheduleResume(); }
+      else { if (pinned > -1) cards[pinned].classList.remove('dc-pinned'); pinned = i; stopCycle(); clearTimeout(idleTimer); clearTimeout(resetTimer); focusIndex(i); cards[i].classList.add('dc-pinned'); }
+    }
+
+    markers.forEach(function (m, i) {
+      m.addEventListener('mouseenter', function () { enter(i); });
+      m.addEventListener('mouseleave', leave);
+      m.addEventListener('click', function () { pin(i); });
+    });
+    cards.forEach(function (c, i) {
+      c.addEventListener('mouseenter', function () { enter(i); });
+      c.addEventListener('focus', function () { enter(i); });
+      c.addEventListener('mouseleave', leave);
+      c.addEventListener('blur', leave);
+      c.addEventListener('click', function () { pin(i); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin(i); } });
+    });
+
+    setTimeout(startCycle, 1900);
+  })();
+</script>
+
+</body></html>

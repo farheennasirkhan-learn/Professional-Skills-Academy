@@ -1,0 +1,194 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPINE in Practice — Presentation Skills</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --glow: rgba(37, 99, 235, 0.15);
+    --wrong: #ef4444;
+    --wrong-soft: #fef2f2;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 52px 24px; overflow-x: hidden;
+  }
+
+  .slide { max-width: 1080px; width: 100%; }
+
+  /* ─── HEADER ─── */
+  .head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+  .eyebrow { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); margin-bottom: 14px; opacity: 0; animation: fadeDown 0.8s ease 0.1s forwards; }
+  h1 { font-size: 42px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 12px; color: var(--headline); opacity: 0; animation: fadeDown 0.8s ease 0.25s forwards; }
+  .sub { font-size: 16px; color: var(--body); line-height: 1.5; margin: 0; opacity: 0; animation: fadeDown 0.8s ease 0.4s forwards; }
+
+  /* ─── SPLIT ─── */
+  .split { display: flex; gap: 22px; align-items: stretch; margin-bottom: 22px; }
+  .card { flex: 1 1 0; min-width: 0; border-radius: 20px; padding: 24px 26px; display: flex; flex-direction: column; }
+
+  .without { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--wrong); opacity: 0; animation: rise 0.7s ease 0.55s both; }
+  .withspine { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); opacity: 0; animation: rise 0.7s ease 0.7s both; }
+
+  .card-tag { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .without .card-tag { color: var(--wrong); }
+  .withspine .card-tag { color: var(--primary); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .without .dot { background: var(--wrong); }
+  .withspine .dot { background: var(--primary); }
+
+  .opening { font-size: 14.5px; line-height: 1.7; color: var(--headline); margin: 0 0 16px; flex: 1; }
+  .without .opening { font-style: italic; color: var(--body); }
+
+  .verdict { font-size: 13px; line-height: 1.5; color: var(--wrong); font-weight: 600; padding-top: 14px; border-top: 1px dashed var(--border); margin: 0; }
+
+  /* tagged segments */
+  .seg {
+    border-radius: 6px; padding: 1px 4px; cursor: pointer;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    transition: background 0.35s ease, color 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+  }
+  .practice.has-focus .seg:not(.lit) { opacity: 0.45; }
+  .seg.lit { background: #dbeafe; color: var(--headline); font-weight: 600; box-shadow: 0 0 0 1px rgba(37,99,235,0.3); }
+
+  /* chip row */
+  .chiprow { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 16px; border-top: 1px dashed var(--border); margin-top: 4px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
+    border-radius: 22px; border: 1px solid var(--border); background: var(--bg);
+    cursor: pointer; outline: none; position: relative;
+    transition: background 0.35s ease, border-color 0.35s ease, opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .practice.has-focus .chip:not(.active) { opacity: 0.45; }
+  .chip .l { font-size: 14px; font-weight: 900; color: var(--primary); line-height: 1; transition: color 0.35s ease; }
+  .chip .n { font-size: 12px; font-weight: 700; color: var(--body); transition: color 0.35s ease; }
+  .chip.active { background: var(--primary); border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 18px -6px var(--glow); }
+  .chip.active .l, .chip.active .n { color: #fff; }
+  .chip.pinned { box-shadow: 0 0 0 4px rgba(37,99,235,0.18); }
+
+  /* ─── REFLECTION BANNER ─── */
+  .reflect {
+    text-align: center; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 24px;
+    font-size: 16px; font-weight: 700; color: var(--headline); line-height: 1.5;
+    opacity: 0; animation: fadeDown 0.8s ease 1.15s forwards;
+  }
+  .reflect span { color: var(--primary); }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 800px) {
+    h1 { font-size: 30px; }
+    .split { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .eyebrow, h1, .sub, .without, .withspine, .reflect { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="slide">
+
+    <div class="head">
+      <span class="eyebrow">Section 2 · SPINE in practice</span>
+      <h1>The same system, two openings</h1>
+      <p class="sub">Both describe the identical recommendation engine. Only one earns the room.</p>
+    </div>
+
+    <div class="split">
+
+      <div class="card without">
+        <div class="card-tag"><span class="dot"></span>Without SPINE</div>
+        <p class="opening">"Today I'll walk you through the architecture we've built. We started with a vector database layer using Pinecone, then built an embedding pipeline using sentence-transformers, with a re-ranking layer on top using cross-encoders…"</p>
+        <p class="verdict">Client is lost by sentence two. Business stakeholders are already mentally elsewhere.</p>
+      </div>
+
+      <div class="card withspine practice has-focus" id="practice">
+        <div class="card-tag"><span class="dot"></span>With SPINE</div>
+        <p class="opening">"<span class="seg" data-key="s" tabindex="0" role="button" aria-label="Situation sentence">Right now, 60% of your product catalogue gets zero views after the first week.</span> <span class="seg" data-key="p" tabindex="0" role="button" aria-label="Problem sentence">Customers aren't finding what they want, and you're leaving revenue on the table.</span> <span class="seg lit" data-key="i" tabindex="0" role="button" aria-label="Insight sentence">We discovered the root issue is that your current search can't understand intent.</span> <span class="seg" data-key="n" tabindex="0" role="button" aria-label="Now sentence">So we built a recommendation engine that understands what a customer actually wants.</span> <span class="seg" data-key="e" tabindex="0" role="button" aria-label="Effect sentence">Here's how it works and what it means for your conversion numbers.</span>"</p>
+        <div class="chiprow">
+          <div class="chip" data-key="s" tabindex="0" role="button" aria-label="S Situation"><span class="l">S</span><span class="n">Situation</span></div>
+          <div class="chip" data-key="p" tabindex="0" role="button" aria-label="P Problem"><span class="l">P</span><span class="n">Problem</span></div>
+          <div class="chip active" data-key="i" tabindex="0" role="button" aria-label="I Insight"><span class="l">I</span><span class="n">Insight</span></div>
+          <div class="chip" data-key="n" tabindex="0" role="button" aria-label="N Now"><span class="l">N</span><span class="n">Now</span></div>
+          <div class="chip" data-key="e" tabindex="0" role="button" aria-label="E Effect"><span class="l">E</span><span class="n">Effect</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="reflect">Both describe the same system. Which would you rather <span>sit through</span> — and which would you rather <span>give</span>?</div>
+
+  </div>
+
+<script>
+  (function () {
+    var KEYS = ['s', 'p', 'i', 'n', 'e'];
+    var wrap = document.getElementById('practice');
+    var items = Array.prototype.slice.call(wrap.querySelectorAll('[data-key]'));
+    var segs = Array.prototype.slice.call(wrap.querySelectorAll('.seg'));
+    var chips = Array.prototype.slice.call(wrap.querySelectorAll('.chip'));
+    var pinned = null, auto = null, idle = null, reset = null, i = 0;
+
+    function show(key) {
+      segs.forEach(function (s) { s.classList.toggle('lit', s.dataset.key === key); });
+      chips.forEach(function (c) {
+        c.classList.toggle('active', c.dataset.key === key);
+        c.classList.toggle('pinned', pinned === c.dataset.key);
+      });
+      wrap.classList.add('has-focus');
+    }
+    function hide() {
+      segs.forEach(function (s) { s.classList.remove('lit'); });
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      wrap.classList.remove('has-focus');
+    }
+    function tick() { show(KEYS[i % KEYS.length]); i++; }
+    function startAuto() { if (pinned) return; stopAuto(); auto = setInterval(tick, 2600); }
+    function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+    function scheduleResume() { clearTimeout(idle); idle = setTimeout(startAuto, 5000); }
+
+    items.forEach(function (el) {
+      var key = el.dataset.key;
+      function enter() { clearTimeout(reset); clearTimeout(idle); stopAuto(); show(key); }
+      function leave() {
+        if (pinned) { show(pinned); return; }
+        reset = setTimeout(function () { hide(); scheduleResume(); }, 150);
+      }
+      function activate() {
+        if (pinned === key) { pinned = null; show(key); scheduleResume(); }
+        else { pinned = key; stopAuto(); clearTimeout(idle); show(key); }
+      }
+      el.addEventListener('mouseenter', enter);
+      el.addEventListener('focus', enter);
+      el.addEventListener('mouseleave', leave);
+      el.addEventListener('blur', leave);
+      el.addEventListener('click', activate);
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+
+    setTimeout(startAuto, 1700);
+  })();
+</script>
+
+</body></html>

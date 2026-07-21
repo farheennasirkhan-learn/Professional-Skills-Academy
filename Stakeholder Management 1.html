@@ -1,0 +1,211 @@
+<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+
+<style>
+  /* ---- preview-only: remove this block when pasting into Rise ---- */
+  body { margin: 0; background: #ffffff; }
+  /* --------------------------------------------------------------- */
+
+  .sm-s7 {
+    --primary: #2563eb;
+    --primary-light: #60a5fa;
+    --glow: rgba(37, 99, 235, 0.15);
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --light: #eff6ff;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+    --muted: #94a3b8;
+    --yes: #16a34a;
+
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--body);
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+    line-height: 1.55;
+    box-sizing: border-box;
+  }
+  .sm-s7 *, .sm-s7 *::before, .sm-s7 *::after { box-sizing: border-box; }
+
+  /* ---- header ---- */
+  .sm-s7-head { text-align: center; max-width: 760px; margin: 0 auto 30px; }
+  .sm-s7-label {
+    font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--primary); display: inline-block; margin-bottom: 14px;
+    opacity: 0; animation: s7-fade-down 0.7s ease 0.1s forwards;
+  }
+  .sm-s7-headline {
+    font-size: 36px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1;
+    color: var(--headline); margin: 0 0 14px;
+    opacity: 0; animation: s7-fade-down 0.7s ease 0.25s forwards;
+  }
+  .sm-s7-intro { font-size: 17px; margin: 0; opacity: 0; animation: s7-fade-down 0.7s ease 0.4s forwards; }
+
+  /* ---- table ---- */
+  .sm-s7-table { margin: 0 auto 30px; opacity: 0; animation: s7-fade-down 0.7s ease 0.55s forwards; }
+  .sm-s7-cols {
+    display: grid; grid-template-columns: 0.95fr 1.25fr 1fr; gap: 18px;
+    padding: 0 22px 10px; margin-bottom: 6px; border-bottom: 2px solid var(--border);
+  }
+  .sm-s7-colhead { font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--primary); }
+  .sm-s7-colhead.avoid { color: var(--muted); }
+
+  .sm-s7-rows { display: flex; flex-direction: column; gap: 10px; }
+  .sm-s7-row {
+    display: grid; grid-template-columns: 0.95fr 1.25fr 1fr; gap: 18px; align-items: center;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 22px; cursor: pointer; outline: none;
+    transition: opacity .4s ease, filter .4s ease,
+                transform .4s cubic-bezier(.25,.8,.25,1),
+                border-color .4s ease, box-shadow .4s ease, background-color .4s ease;
+    opacity: 0; animation: s7-slide-in 0.5s ease both;
+  }
+  .sm-s7-row:nth-child(1) { animation-delay: 0.65s; }
+  .sm-s7-row:nth-child(2) { animation-delay: 0.77s; }
+  .sm-s7-row:nth-child(3) { animation-delay: 0.89s; }
+  .sm-s7-row:nth-child(4) { animation-delay: 1.01s; }
+
+  .sm-s7-who { display: flex; align-items: center; gap: 14px; }
+  .sm-s7-ico {
+    width: 42px; height: 42px; flex-shrink: 0; border-radius: 11px; background: var(--surface);
+    display: flex; align-items: center; justify-content: center; transition: background .35s ease;
+  }
+  .sm-s7-ico svg { width: 21px; height: 21px; fill: none; stroke: var(--primary);
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .35s ease; }
+  .sm-s7-name { font-size: 17px; font-weight: 800; color: var(--headline); letter-spacing: -0.01em; transition: color .35s ease; }
+
+  .sm-s7-lead, .sm-s7-avoid { display: flex; align-items: flex-start; gap: 9px; font-size: 15px; }
+  .sm-s7-lead { color: var(--headline); font-weight: 600; }
+  .sm-s7-avoid { color: var(--muted); }
+  .sm-s7-tick { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .sm-s7-lead .sm-s7-tick { stroke: var(--yes); }
+  .sm-s7-avoid .sm-s7-tick { stroke: var(--muted); }
+
+  .sm-s7-row.is-active {
+    border-color: var(--primary); background: var(--light);
+    transform: scale(1.015); box-shadow: 0 16px 34px -14px var(--glow); z-index: 1;
+  }
+  .sm-s7-row.is-active .sm-s7-ico { background: var(--primary); }
+  .sm-s7-row.is-active .sm-s7-ico svg { stroke: #fff; }
+  .sm-s7-row.is-active .sm-s7-name { color: var(--primary); }
+  .sm-s7-rows.has-active .sm-s7-row:not(.is-active) { opacity: 0.5; filter: blur(1px); }
+
+  /* ---- closing ---- */
+  .sm-s7-close {
+    position: relative; text-align: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 26px 32px; max-width: 760px; margin: 0 auto;
+    font-size: 21px; font-weight: 800; letter-spacing: -0.01em; color: var(--headline);
+    opacity: 0; animation: s7-pop-in 0.7s cubic-bezier(.175,.885,.32,1.275) 1.2s forwards;
+  }
+  .sm-s7-close::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(var(--primary), var(--primary-light)); border-radius: 18px 0 0 18px;
+  }
+  .sm-s7-close em { font-style: normal; color: var(--primary); }
+
+  /* ---- animations ---- */
+  @keyframes s7-fade-down { from { opacity: 0; transform: translateY(-18px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes s7-slide-in  { from { opacity: 0; transform: translateY(12px);} to { opacity: 1; transform: translateY(0);} }
+  @keyframes s7-pop-in    { from { opacity: 0; transform: scale(0.95) translateY(10px);} to { opacity: 1; transform: scale(1) translateY(0);} }
+
+  /* ---- responsive ---- */
+  @media (max-width: 720px) {
+    .sm-s7 { padding: 40px 16px 48px; }
+    .sm-s7-headline { font-size: 27px; }
+    .sm-s7-cols { display: none; }
+    .sm-s7-row { grid-template-columns: 1fr; gap: 12px; }
+    .sm-s7-lead::before, .sm-s7-avoid::before {
+      content: attr(data-label); display: block;
+      font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 3px;
+    }
+    .sm-s7-avoid::before { color: var(--muted); }
+    .sm-s7-row.is-active { transform: none; }
+    .sm-s7-close { font-size: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sm-s7 *, .sm-s7 *::before, .sm-s7 *::after { animation: none !important; transition: none !important; }
+    .sm-s7-label, .sm-s7-headline, .sm-s7-intro, .sm-s7-table, .sm-s7-row, .sm-s7-close { opacity: 1 !important; }
+  }
+</style>
+
+</head><body><div class="sm-s7">
+  <div class="sm-s7-head">
+    <span class="sm-s7-label">Altitude &amp; Audience</span>
+    <h1 class="sm-s7-headline">What Each Stakeholder Actually Wants</h1>
+    <p class="sm-s7-intro">The same update lands differently depending on who is reading it.</p>
+  </div>
+
+  <div class="sm-s7-table">
+    <div class="sm-s7-cols">
+      <div class="sm-s7-colhead">Stakeholder</div>
+      <div class="sm-s7-colhead">Leads with</div>
+      <div class="sm-s7-colhead avoid">Don't bury them in</div>
+    </div>
+
+    <div class="sm-s7-rows has-active" data-s7="rows">
+      <div class="sm-s7-row" tabindex="0" data-s7="row" aria-label="Economic buyer">
+        <div class="sm-s7-who"><div class="sm-s7-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="4" x2="12" y2="20"></line><path d="M16.5 8.2C16.5 6.6 14.5 5.5 12 5.5S7.5 6.6 7.5 8.5 9.8 11 12 11s4.5 1.2 4.5 2.9-2 3.1-4.5 3.1-4.5-1.1-4.5-2.7"></path></svg></div><span class="sm-s7-name">Economic buyer</span></div>
+        <div class="sm-s7-lead" data-label="Leads with"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Outcome, cost, timeline</span></div>
+        <div class="sm-s7-avoid" data-label="Don't bury them in"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg><span>Architecture detail</span></div>
+      </div>
+
+      <div class="sm-s7-row is-active" tabindex="0" data-s7="row" aria-label="Technical evaluator">
+        <div class="sm-s7-who"><div class="sm-s7-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div><span class="sm-s7-name">Technical evaluator</span></div>
+        <div class="sm-s7-lead" data-label="Leads with"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>How it works and why it's sound</span></div>
+        <div class="sm-s7-avoid" data-label="Don't bury them in"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg><span>Business framing</span></div>
+      </div>
+
+      <div class="sm-s7-row" tabindex="0" data-s7="row" aria-label="End user">
+        <div class="sm-s7-who"><div class="sm-s7-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><span class="sm-s7-name">End user</span></div>
+        <div class="sm-s7-lead" data-label="Leads with"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>What changes for them</span></div>
+        <div class="sm-s7-avoid" data-label="Don't bury them in"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg><span>Internal mechanics</span></div>
+      </div>
+
+      <div class="sm-s7-row" tabindex="0" data-s7="row" aria-label="Executive sponsor">
+        <div class="sm-s7-who"><div class="sm-s7-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 1 10 10H2A10 10 0 0 1 12 2z"></path><line x1="12" y1="12" x2="12" y2="19"></line><path d="M12 19a2.5 2.5 0 0 0 5 0"></path></svg></div><span class="sm-s7-name">Executive sponsor</span></div>
+        <div class="sm-s7-lead" data-label="Leads with"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span>The headline and the risk</span></div>
+        <div class="sm-s7-avoid" data-label="Don't bury them in"><svg class="sm-s7-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg><span>Granular status</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sm-s7-close">Give each stakeholder the version of the truth they can use. <em>Same facts, right altitude.</em></div>
+</div>
+
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  while (root && !(root.classList && root.classList.contains('sm-s7'))) root = root.previousElementSibling;
+  if (!root) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var container = root.querySelector('[data-s7="rows"]');
+  var items = Array.prototype.slice.call(root.querySelectorAll('[data-s7="row"]'));
+  var pinned = null, cycleTimer = null, idleTimer = null, i = 0;
+
+  function focus(el) { items.forEach(function (c) { c.classList.toggle('is-active', c === el); }); container.classList.add('has-active'); }
+  function clearFocus() { if (pinned) return; items.forEach(function (c) { c.classList.remove('is-active'); }); container.classList.remove('has-active'); }
+  function startCycle() { if (pinned || cycleTimer) return; cycleTimer = setInterval(function () { i = (i + 1) % items.length; focus(items[i]); }, 3000); focus(items[i]); }
+  function stopCycle() { clearInterval(cycleTimer); cycleTimer = null; }
+  function pauseThenResume() { stopCycle(); clearTimeout(idleTimer); if (pinned) return; idleTimer = setTimeout(startCycle, 5000); }
+
+  items.forEach(function (el, idx) {
+    el.addEventListener('mouseenter', function () { stopCycle(); clearTimeout(idleTimer); if (!pinned) focus(el); i = idx; });
+    el.addEventListener('focus',      function () { stopCycle(); clearTimeout(idleTimer); if (!pinned) focus(el); i = idx; });
+    el.addEventListener('mouseleave', function () { if (!pinned) { clearFocus(); pauseThenResume(); } });
+    el.addEventListener('blur',       function () { if (!pinned) { clearFocus(); pauseThenResume(); } });
+    function toggle() {
+      if (pinned === el) { pinned = null; clearFocus(); pauseThenResume(); }
+      else { stopCycle(); clearTimeout(idleTimer); pinned = el; i = idx; focus(el); }
+    }
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  if (!reduce) setTimeout(startCycle, 2600);
+})();
+</script></body></html>

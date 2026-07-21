@@ -1,0 +1,970 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Three Hardest Conversations</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap');
+
+  :root {
+    --primary: #2563eb;
+    --glow: rgba(37, 99, 235, 0.15);
+    --rose: #e11d48;
+    --rose-soft: rgba(225,29,72,0.10);
+    --rose-glow: rgba(225,29,72,0.16);
+    --green: #16a34a;
+    --green-soft: rgba(22,163,74,0.10);
+    --green-glow: rgba(22,163,74,0.16);
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+    --muted: #94a3b8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    line-height: 1.6;
+  }
+
+  .deck {
+    width: 100%;
+    max-width: 1060px;
+  }
+
+  /* ─── TOOLBAR / PRESENTER ─── */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+
+  .pres-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .pres-toggle:hover,
+  .pres-toggle.on {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: rgba(37,99,235,0.06);
+  }
+
+  .pres-toggle svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .presenter {
+    display: none;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .presenter.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .presenter-inner {
+    position: relative;
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin-bottom: 22px;
+    overflow: hidden;
+  }
+
+  .presenter-inner::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--primary);
+  }
+
+  .pres-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 14px;
+  }
+
+  .pres-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .pres-col {
+    flex: 1 1 220px;
+  }
+
+  .pres-h {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    margin-bottom: 6px;
+  }
+
+  .pres-col p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    color: #cbd5e1;
+  }
+
+  .pres-col .quote {
+    color: #fff;
+    font-style: italic;
+    border-left: 2px solid #334155;
+    padding-left: 10px;
+  }
+
+  /* ─── HEADER ─── */
+  .head {
+    max-width: 740px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 14px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  .label .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .headline {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--headline);
+    margin: 0 0 12px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease 0.25s both;
+  }
+
+  .thesis {
+    font-size: 16px;
+    color: var(--body);
+    margin: 0;
+    opacity: 0;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+
+  .thesis b {
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  /* ─── SELECTOR ─── */
+  .selector {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease 0.55s both;
+  }
+
+  .seltile {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 350ms ease, transform 350ms ease, border-color 350ms ease, box-shadow 350ms ease, filter 350ms ease;
+  }
+
+  .selector.has-active .seltile:not(.active) {
+    opacity: 0.55;
+    filter: saturate(0.6) blur(0.6px);
+  }
+
+  .seltile.active {
+    border-color: var(--primary);
+    box-shadow: 0 12px 26px -12px var(--glow), 0 0 0 4px rgba(37,99,235,0.06);
+    transform: translateY(-3px);
+  }
+
+  .sel-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+
+  .sel-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.35s ease;
+    flex-shrink: 0;
+  }
+
+  .sel-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--primary);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.35s ease;
+  }
+
+  .seltile.active .sel-icon {
+    background: var(--primary);
+  }
+
+  .seltile.active .sel-icon svg {
+    stroke: #fff;
+  }
+
+  .sel-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--headline);
+    letter-spacing: -0.01em;
+  }
+
+  .seltile.active .sel-name {
+    color: var(--primary);
+  }
+
+  .sel-gist {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .sel-pin {
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.18);
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .seltile.pinned .sel-pin {
+    opacity: 1;
+  }
+
+  /* ─── CONTEXT ─── */
+  .ctx {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    color: var(--body);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 20px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .ctx svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--primary);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  /* ─── COMPARE ─── */
+  .compare {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+    margin-bottom: 20px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .compare.swapping {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .mailcard {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    --accent: var(--rose);
+    --accent-soft: var(--rose-soft);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mailcard.strong {
+    --accent: var(--green);
+    --accent-soft: var(--green-soft);
+  }
+
+  .mailcard.weak {
+    border-color: rgba(225,29,72,0.25);
+  }
+
+  .mailcard.strong {
+    border-color: rgba(22,163,74,0.3);
+  }
+
+  .mc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .mc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .mc-tag svg {
+    width: 17px;
+    height: 17px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mc-chip {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 4px 8px;
+  }
+
+  .mc-sub {
+    padding: 12px 18px 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .mc-sub .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .mc-sub .txt {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--headline);
+    line-height: 1.4;
+    margin-top: 3px;
+  }
+
+  .mc-body {
+    padding: 16px 18px 18px;
+    flex: 1;
+  }
+
+  .mc-body .greet {
+    color: var(--headline);
+    font-weight: 600;
+    font-size: 13.5px;
+    margin: 0 0 10px;
+  }
+
+  .mc-body p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: var(--body);
+    line-height: 1.55;
+  }
+
+  .mc-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .mc-body p.lead {
+    color: var(--headline);
+    font-weight: 600;
+  }
+
+  .opt {
+    display: block;
+    margin: 0 0 7px;
+    padding: 8px 11px;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 12.5px;
+    color: var(--headline);
+    line-height: 1.45;
+  }
+
+  .twoopt {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 2px 0 8px;
+  }
+
+  .struct {
+    display: block;
+    margin: 0 0 7px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .struct.blk {
+    background: var(--rose-soft);
+    color: var(--headline);
+    border-left: 3px solid var(--rose);
+  }
+
+  .struct.par {
+    background: var(--green-soft);
+    color: var(--headline);
+    border-left: 3px solid var(--green);
+  }
+
+  .spoken-block {
+    margin-bottom: 12px;
+  }
+
+  .spoken-block .when {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .spoken-quote {
+    font-size: 13.5px;
+    color: var(--headline);
+    line-height: 1.55;
+    font-style: italic;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+    margin: 0 0 9px;
+  }
+
+  .spoken-quote:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ─── TAKEAWAY ─── */
+  .takeaway {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .takeaway svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--green);
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .takeaway p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--headline);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* ─── CLOSING ─── */
+  .closing {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    justify-content: center;
+    text-align: center;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 24px;
+    opacity: 0;
+    animation: fadeDown 0.8s ease 1.0s both;
+    box-shadow: 0 18px 36px -18px var(--glow);
+  }
+
+  .closing svg {
+    width: 20px;
+    height: 20px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .closing p {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* ─── KEYFRAMES ─── */
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 860px) {
+    .headline {
+      font-size: 30px;
+    }
+
+    .selector {
+      flex-direction: column;
+    }
+
+    .compare {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 540px) {
+    body {
+      padding: 36px 16px;
+    }
+
+    .headline {
+      font-size: 26px;
+    }
+
+    .closing {
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="deck">
+
+    <div class="toolbar">
+      <button class="pres-toggle" id="presBtn" aria-expanded="false" aria-controls="presenter">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        Presenter notes
+      </button>
+    </div>
+
+    <div class="presenter" id="presenter">
+      <div class="presenter-inner">
+        <span class="pres-eyebrow">For the facilitator — not shown to learners</span>
+        <div class="pres-grid">
+          <div class="pres-col">
+            <div class="pres-h">Scope creep</div>
+            <p class="quote">"The good version handles the discomfort immediately and makes the client feel respected."</p>
+          </div>
+          <div class="pres-col">
+            <div class="pres-h">Client-side blocker</div>
+            <p class="quote">"It states facts, names the impact, shows the FDE has already thought about it, and makes it easy for the client to help."</p>
+          </div>
+          <div class="pres-col">
+            <div class="pres-h">Delivery cue</div>
+            <p>Click through all three. For each, ask the room what specifically makes the strong version land before revealing the takeaway.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="head">
+      <span class="label"><span class="dot"></span>Section 04 · The hard conversations</span>
+      <h1 class="headline">The three hardest conversations</h1>
+      <p class="thesis">Same instinct every time: name it <b>early</b>, bring <b>options</b>, make it <b>easy to help</b>.</p>
+    </div>
+
+    <div class="selector has-active" id="selector" role="tablist">
+      <div class="seltile" role="tab" tabindex="0" aria-selected="false">
+        <span class="sel-pin" aria-hidden="true"></span>
+        <div class="sel-top">
+          <div class="sel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polyline points="12 7 12 12 15 14"></polyline>
+            </svg>
+          </div>
+          <div class="sel-name">The delay</div>
+        </div>
+        <div class="sel-gist">Schema mismatch adds 3 days.</div>
+      </div>
+
+      <div class="seltile pinned active" role="tab" tabindex="0" aria-selected="true">
+        <span class="sel-pin" aria-hidden="true"></span>
+        <div class="sel-top">
+          <div class="sel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <div class="sel-name">Scope creep</div>
+        </div>
+        <div class="sel-gist">"Can you also add real-time alerting?"</div>
+      </div>
+
+      <div class="seltile" role="tab" tabindex="0" aria-selected="false">
+        <span class="sel-pin" aria-hidden="true"></span>
+        <div class="sel-top">
+          <div class="sel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </div>
+          <div class="sel-name">Client-side blocker</div>
+        </div>
+        <div class="sel-gist">IT credentials pending 5 days.</div>
+      </div>
+    </div>
+
+    <div class="ctx" id="ctx" style="opacity: 1;">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <line x1="12" y1="8" x2="12" y2="13"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span id="ctx-text">Mid-engagement. The client's product lead casually asks at the end of a call whether a real-time alerting layer can be added to the final delivery.</span>
+    </div>
+
+    <div class="compare" id="compare">
+      <div class="mailcard weak" id="weakCard">
+        <span class="pin-dot"></span>
+        <div class="mc-inner" id="weakInner"><div class="mc-head"><span class="mc-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>The weak version</span><span class="mc-chip">Without</span></div>
+              <div class="mc-sub"><div class="lbl">Spoken</div><div class="txt">Verbal response + follow-up email</div></div>
+              <div class="mc-body"><div class="spoken-block"><div class="when">In the moment</div><p class="spoken-quote">"Sure, we can look at adding that. I'll see what we can fit in."</p></div>
+                 <div class="spoken-block"><div class="when">Three days later</div><p class="spoken-quote">"Hi [Name], so I looked into the alerting layer and it's actually quite a bit of work. I'm not sure we'll be able to get it done in the current timeline. Sorry about that."</p></div></div></div>
+      </div>
+
+      <div class="mailcard strong" id="strongCard">
+        <span class="pin-dot"></span>
+        <div class="mc-inner" id="strongInner"><div class="mc-head"><span class="mc-tag"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>The strong version</span><span class="mc-chip">With</span></div>
+              <div class="mc-sub"><div class="lbl">Spoken</div><div class="txt">Verbal response in the moment</div></div>
+              <div class="mc-body"><p class="spoken-quote">"That's a genuinely useful addition and I can see why you'd want it.</p>
+                 <p class="spoken-quote">To be transparent with you, this is outside our current sprint scope. It's a meaningful piece of work, probably 4-5 days.</p>
+                 <p class="spoken-quote">I want to handle it properly rather than just absorbing it. Two options: we treat it as a change request with a timeline adjustment, or we park it as the first item in the next phase. I'll send you a short note with both options so we can decide together."</p></div></div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="takeaway" style="opacity: 1;">
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <p id="takeaway-text">The good version handles the discomfort immediately and makes the client feel respected.</p>
+    </div>
+
+    <div class="closing">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z"></path>
+        <path d="M8 12l3 3 5-6"></path>
+      </svg>
+      <p>That's the tone to aim for in every difficult communication.</p>
+    </div>
+
+  </div>
+
+<script>
+  (function () {
+    const data = [
+      {
+        ctx: "A data schema mismatch has been discovered that adds 3 days to the integration layer.",
+        weak: {
+          tag: "The weak version",
+          chip: "Without",
+          sub: "Small delay update",
+          body: `<p class="greet">Hi [Name],</p>
+                 <p>Just wanted to let you know that we've hit a small snag with the data schema that might cause a slight delay to the delivery. We're working on it and should hopefully have it sorted out soon.</p>
+                 <p>Will keep you posted. Thanks for your patience!</p>`
+        },
+        strong: {
+          tag: "The strong version",
+          chip: "With",
+          sub: "Timeline risk — integration layer | Input needed by tomorrow",
+          body: `<p class="greet">Hi [Name],</p>
+                 <p class="lead">I want to flag a risk to our Week 4 delivery before it becomes a confirmed delay.</p>
+                 <p>We've identified a data schema mismatch between the source tables and our ingestion layer. Root cause is confirmed: it's a column type inconsistency in the transactions table. Estimated rework: 3 days.</p>
+                 <div class="twoopt">Two options:</div>
+                 <span class="opt">Option A: Extend delivery by 3 days (to [date]). No scope change.</span>
+                 <span class="opt">Option B: Deliver on time, descope batch processing for now, add it in Week 6.</span>
+                 <p>I recommend Option A. Batch processing is core to the Week 5 demo. Can we connect for 15 minutes tomorrow to align?</p>
+                 <p>Thanks, [Name]</p>`
+        },
+        takeaway: "It flags the risk before it becomes a confirmed delay, names the rework, and arrives with two options and a clear recommendation."
+      },
+      {
+        ctx: "Mid-engagement. The client's product lead casually asks at the end of a call whether a real-time alerting layer can be added to the final delivery.",
+        weak: {
+          tag: "The weak version",
+          chip: "Without",
+          sub: "Verbal response + follow-up email",
+          spoken: true,
+          body: `<div class="spoken-block"><div class="when">In the moment</div><p class="spoken-quote">"Sure, we can look at adding that. I'll see what we can fit in."</p></div>
+                 <div class="spoken-block"><div class="when">Three days later</div><p class="spoken-quote">"Hi [Name], so I looked into the alerting layer and it's actually quite a bit of work. I'm not sure we'll be able to get it done in the current timeline. Sorry about that."</p></div>`
+        },
+        strong: {
+          tag: "The strong version",
+          chip: "With",
+          sub: "Verbal response in the moment",
+          spoken: true,
+          body: `<p class="spoken-quote">"That's a genuinely useful addition and I can see why you'd want it.</p>
+                 <p class="spoken-quote">To be transparent with you, this is outside our current sprint scope. It's a meaningful piece of work, probably 4-5 days.</p>
+                 <p class="spoken-quote">I want to handle it properly rather than just absorbing it. Two options: we treat it as a change request with a timeline adjustment, or we park it as the first item in the next phase. I'll send you a short note with both options so we can decide together."</p>`
+        },
+        takeaway: "The good version handles the discomfort immediately and makes the client feel respected."
+      },
+      {
+        ctx: "Access credentials from the client's IT team have been pending for 5 days. Integration work can't start without them. The milestone is at risk.",
+        weak: {
+          tag: "The weak version",
+          chip: "Without",
+          sub: "Access credentials update",
+          body: `<p class="greet">Hi [Name],</p>
+                 <p>Just wanted to check in on the access credentials. We're still waiting on those before we can get started on the integration work.</p>
+                 <p>Let us know when they're ready. Thanks!</p>`
+        },
+        strong: {
+          tag: "The strong version",
+          chip: "With",
+          sub: "Access credentials now blocking Week 2 milestone — action needed",
+          body: `<p class="greet">Hi [Name],</p>
+                 <p class="lead">The pending access credentials are now on the critical path for our Week 2 milestone. Without them by Thursday, the integration start shifts to next Monday and our Week 3 demo is at risk.</p>
+                 <span class="struct blk">Blocked: API integration layer (requires DB read access + service account).</span>
+                 <span class="struct par">Continuing in parallel: frontend scaffolding, mock data testing, schema validation.</span>
+                 <p>Is there someone on your IT side we can loop in directly to expedite? Happy to join a call if that helps move it faster.</p>
+                 <p>Thanks, [Name]</p>`
+        },
+        takeaway: "The good version doesn't complain or assign blame. It states facts, names the impact, shows the FDE has already thought about it, and makes it easy for the client to help."
+      }
+    ];
+
+    const xIcon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+    const checkIcon = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    const tiles = Array.from(document.querySelectorAll('.seltile'));
+    const selector = document.getElementById('selector');
+    const compare = document.getElementById('compare');
+    const ctxText = document.getElementById('ctx-text');
+    const ctxBox = document.getElementById('ctx');
+    const weakInner = document.getElementById('weakInner');
+    const strongInner = document.getElementById('strongInner');
+    const takeaway = document.getElementById('takeaway');
+    const takeawayText = document.getElementById('takeaway-text');
+
+    let idx = 0;
+    let pinned = false;
+
+    function sideHTML(side, icon) {
+      const subLabel = side.spoken ? 'Spoken' : 'Subject';
+
+      return `<div class="mc-head"><span class="mc-tag">${icon}${side.tag}</span><span class="mc-chip">${side.chip}</span></div>
+              <div class="mc-sub"><div class="lbl">${subLabel}</div><div class="txt">${side.sub}</div></div>
+              <div class="mc-body">${side.body}</div>`;
+    }
+
+    function render(i) {
+      const d = data[i];
+
+      compare.classList.add('swapping');
+      ctxBox.style.opacity = 0;
+      takeaway.style.opacity = 0;
+
+      setTimeout(() => {
+        ctxText.textContent = d.ctx;
+        weakInner.innerHTML = sideHTML(d.weak, xIcon);
+        strongInner.innerHTML = sideHTML(d.strong, checkIcon);
+        takeawayText.textContent = d.takeaway;
+
+        compare.classList.remove('swapping');
+        ctxBox.style.opacity = 1;
+        takeaway.style.opacity = 1;
+      }, 200);
+    }
+
+    function setActive(i) {
+      idx = i;
+      selector.classList.add('has-active');
+
+      tiles.forEach((t, j) => {
+        const on = j === i;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      render(i);
+    }
+
+    function activateTile(tile, i) {
+      pinned = true;
+
+      tiles.forEach(t => t.classList.remove('pinned'));
+      tile.classList.add('pinned');
+
+      setActive(i);
+    }
+
+    tiles.forEach((tile, i) => {
+      tile.addEventListener('click', () => {
+        activateTile(tile, i);
+      });
+
+      tile.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activateTile(tile, i);
+        }
+      });
+    });
+
+    setActive(0);
+
+    const btn = document.getElementById('presBtn');
+    const panel = document.getElementById('presenter');
+    let open = false;
+
+    btn.addEventListener('click', () => {
+      open = !open;
+
+      btn.classList.toggle('on', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+
+      if (open) {
+        panel.style.display = 'block';
+        requestAnimationFrame(() => panel.classList.add('show'));
+      } else {
+        panel.classList.remove('show');
+        setTimeout(() => {
+          if (!open) panel.style.display = 'none';
+        }, 320);
+      }
+    });
+  })();
+</script>
+
+</body></html>

@@ -1,0 +1,184 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Difficult Conversations — Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+  /* Scoped under .dc-slide — safe to embed in Articulate Rise. */
+  .dc-slide {
+    --primary: #2563eb;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --headline: #0f172a;
+    --body: #475569;
+    --muted: #94a3b8;
+
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--body); line-height: 1.6;
+    max-width: 1120px; min-height: 600px; margin: 0 auto; width: 100%;
+    padding: 52px 40px 60px; box-sizing: border-box; -webkit-font-smoothing: antialiased;
+  }
+  .dc-slide *, .dc-slide *::before, .dc-slide *::after { box-sizing: border-box; }
+
+  /* ── Header ── */
+  .dc-slide .dc-header { text-align: center; max-width: 800px; margin: 0 auto 28px; }
+  .dc-slide .dc-label { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 12px; opacity: 0; animation: dc-fadeDown 0.7s ease 0.1s both; }
+  .dc-slide .dc-headline { font-size: 40px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: var(--headline); margin: 0 0 14px; opacity: 0; animation: dc-fadeDown 0.7s ease 0.22s both; }
+  .dc-slide .dc-lead { font-size: 17px; color: var(--body); margin: 0 auto; opacity: 0; animation: dc-fadeDown 0.7s ease 0.34s both; }
+
+  /* ── Scenario cards ── */
+  .dc-slide .dc-cards { display: flex; flex-direction: row; gap: 20px; max-width: 1000px; margin: 0 auto; align-items: stretch; }
+  .dc-slide .dc-card {
+    flex: 1 1 0; min-width: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px 22px 24px; cursor: pointer; outline: none; position: relative; display: flex; flex-direction: column;
+    transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0; animation: dc-scaleIn 0.55s ease both;
+  }
+  .dc-slide .dc-card[data-level="1"] { --heat: var(--primary); animation-delay: 0.46s; }
+  .dc-slide .dc-card[data-level="2"] { --heat: var(--amber);   animation-delay: 0.56s; }
+  .dc-slide .dc-card[data-level="3"] { --heat: var(--red);     animation-delay: 0.66s; }
+
+  .dc-slide .dc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  .dc-slide .dc-skill { font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; color: var(--primary); background: #eff6ff; border: 1px solid #dbe9ff; border-radius: 999px; padding: 5px 11px; }
+
+  .dc-slide .dc-pressure { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .dc-slide .dc-pressure-label { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); }
+  .dc-slide .dc-meter { display: flex; align-items: flex-end; gap: 3px; height: 20px; }
+  .dc-slide .dc-bar { width: 5px; border-radius: 2px; background: var(--border); transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+  .dc-slide .dc-bar.b1 { height: 9px; } .dc-slide .dc-bar.b2 { height: 14px; } .dc-slide .dc-bar.b3 { height: 20px; }
+  .dc-slide .dc-bar.dc-on { background: var(--heat); }
+
+  .dc-slide .dc-rep { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .dc-slide .dc-scenario { font-size: 21px; font-weight: 800; color: var(--headline); margin: 0 0 12px; line-height: 1.2; }
+  .dc-slide .dc-challenge { font-size: 14.5px; color: var(--body); line-height: 1.5; margin: 0; }
+
+  .dc-slide .dc-card.dc-focused {
+    border-color: var(--heat); transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 22px 38px -14px color-mix(in srgb, var(--heat) 45%, transparent);
+  }
+  .dc-slide .dc-card.dc-focused .dc-bar.dc-on { box-shadow: 0 0 10px color-mix(in srgb, var(--heat) 60%, transparent); }
+  .dc-slide .dc-card.dc-dimmed { opacity: 0.55; transform: scale(0.985); }
+  .dc-slide .dc-card.dc-pinned::after { content: 'Pinned'; position: absolute; top: 14px; right: 16px; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--heat); background: color-mix(in srgb, var(--heat) 8%, #fff); border: 1px solid currentColor; padding: 3px 8px; border-radius: 999px; }
+  .dc-slide .dc-card:focus-visible { box-shadow: 0 0 0 3px rgba(37,99,235,0.35); }
+
+  /* ── Reflection block ── */
+  .dc-slide .dc-reflect { max-width: 1000px; margin: 30px auto 0; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 28px; opacity: 0; animation: dc-scaleIn 0.6s ease 0.82s both; }
+  .dc-slide .dc-reflect-title { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--primary); margin: 0 0 14px; }
+  .dc-slide .dc-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dc-slide .dc-q { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+  .dc-slide .dc-q:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(37,99,235,0.2); }
+  .dc-slide .dc-q svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; fill: none; stroke: var(--primary); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .dc-slide .dc-q span { font-size: 14px; color: var(--headline); font-weight: 600; line-height: 1.4; }
+
+  @keyframes dc-fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes dc-scaleIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+  @media (max-width: 540px) {
+    .dc-slide { padding: 40px 16px 48px; }
+    .dc-slide .dc-headline { font-size: 28px; }
+    .dc-slide .dc-cards { flex-direction: column; }
+    .dc-slide .dc-questions { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dc-slide *, .dc-slide *::before, .dc-slide *::after { animation: none !important; transition: none !important; }
+    .dc-slide .dc-label, .dc-slide .dc-headline, .dc-slide .dc-lead, .dc-slide .dc-card, .dc-slide .dc-reflect { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="dc-slide">
+
+  <div class="dc-header">
+    <span class="dc-label">Difficult Conversations · 13</span>
+    <h1 class="dc-headline">Practice: Three High-Pressure Reps</h1>
+    <p class="dc-lead">You will practise three real FDE moments.</p>
+  </div>
+
+  <div class="dc-cards">
+    <div class="dc-card dc-focused" data-level="1" tabindex="0" role="button" aria-label="Rep 1, pressure level 1 of 3. The slipped timeline. Skill: Delivering bad news. Challenge: Tell a client the demo will be late, with a path forward.">
+      <div class="dc-card-top">
+        <span class="dc-skill">Delivering bad news</span>
+        <div class="dc-pressure" aria-hidden="true">
+          <span class="dc-pressure-label">Pressure</span>
+          <div class="dc-meter"><span class="dc-bar b1 dc-on"></span><span class="dc-bar b2"></span><span class="dc-bar b3"></span></div>
+        </div>
+      </div>
+      <div class="dc-rep">Rep 1</div>
+      <h3 class="dc-scenario">The slipped timeline</h3>
+      <p class="dc-challenge">Tell a client the demo will be late, with a path forward.</p>
+    </div>
+
+    <div class="dc-card dc-dimmed" data-level="2" tabindex="0" role="button" aria-label="Rep 2, pressure level 2 of 3. The out-of-scope ask. Skill: Pushing back. Challenge: Say no to a senior stakeholder without damaging the relationship.">
+      <div class="dc-card-top">
+        <span class="dc-skill">Pushing back</span>
+        <div class="dc-pressure" aria-hidden="true">
+          <span class="dc-pressure-label">Pressure</span>
+          <div class="dc-meter"><span class="dc-bar b1 dc-on"></span><span class="dc-bar b2 dc-on"></span><span class="dc-bar b3"></span></div>
+        </div>
+      </div>
+      <div class="dc-rep">Rep 2</div>
+      <h3 class="dc-scenario">The out-of-scope ask</h3>
+      <p class="dc-challenge">Say no to a senior stakeholder without damaging the relationship.</p>
+    </div>
+
+    <div class="dc-card dc-dimmed" data-level="3" tabindex="0" role="button" aria-label="Rep 3, pressure level 3 of 3. The call you disagree with. Skill: Managing up. Challenge: Challenge your Turing lead's decision before it's final.">
+      <div class="dc-card-top">
+        <span class="dc-skill">Managing up</span>
+        <div class="dc-pressure" aria-hidden="true">
+          <span class="dc-pressure-label">Pressure</span>
+          <div class="dc-meter"><span class="dc-bar b1 dc-on"></span><span class="dc-bar b2 dc-on"></span><span class="dc-bar b3 dc-on"></span></div>
+        </div>
+      </div>
+      <div class="dc-rep">Rep 3</div>
+      <h3 class="dc-scenario">The call you disagree with</h3>
+      <p class="dc-challenge">Challenge your Turing lead's decision before it's final.</p>
+    </div>
+  </div>
+
+  <div class="dc-reflect">
+    <p class="dc-reflect-title">After each rep, ask:</p>
+    <div class="dc-questions">
+      <div class="dc-q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .8-1 1.7"></path><path d="M12 17h.01"></path></svg><span>Did you lead with the issue, or bury it?</span></div>
+      <div class="dc-q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .8-1 1.7"></path><path d="M12 17h.01"></path></svg><span>Did you stay on the problem, not the person?</span></div>
+      <div class="dc-q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .8-1 1.7"></path><path d="M12 17h.01"></path></svg><span>Did the conversation end with a clear next step?</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var slide = document.querySelector('.dc-slide');
+    var cards = Array.prototype.slice.call(slide.querySelectorAll('.dc-card'));
+    var pinned = null, idx = 0, cycleTimer = null, idleTimer = null, resetTimer = null;
+
+    function focusCard(el) { cards.forEach(function (c) { c.classList.toggle('dc-focused', c === el); c.classList.toggle('dc-dimmed', c !== el); }); }
+    function clearFocus() { cards.forEach(function (c) { c.classList.remove('dc-focused', 'dc-dimmed'); }); }
+    function stopCycle() { clearInterval(cycleTimer); cycleTimer = null; }
+    function startCycle() { stopCycle(); cycleTimer = setInterval(function () { if (pinned) return; focusCard(cards[idx % cards.length]); idx++; }, 3000); }
+    function scheduleResume() { clearTimeout(idleTimer); idleTimer = setTimeout(function () { if (!pinned) startCycle(); }, 5000); }
+
+    cards.forEach(function (c, i) {
+      function enter() { if (pinned) return; clearTimeout(resetTimer); stopCycle(); idx = i + 1; focusCard(c); }
+      function leave() { if (pinned) return; resetTimer = setTimeout(function () { if (!pinned) { clearFocus(); scheduleResume(); } }, 150); }
+      c.addEventListener('mouseenter', enter);
+      c.addEventListener('focus', enter);
+      c.addEventListener('mouseleave', leave);
+      c.addEventListener('blur', leave);
+      c.addEventListener('click', function () {
+        if (pinned === c) { pinned = null; c.classList.remove('dc-pinned'); clearFocus(); scheduleResume(); }
+        else { if (pinned) pinned.classList.remove('dc-pinned'); pinned = c; stopCycle(); clearTimeout(idleTimer); clearTimeout(resetTimer); focusCard(c); c.classList.add('dc-pinned'); }
+      });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+    });
+
+    setTimeout(startCycle, 1900);
+  })();
+</script>
+
+</body></html>
