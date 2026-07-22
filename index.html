@@ -37,13 +37,13 @@
         radial-gradient(circle at 20% 90%, rgba(96, 165, 250, 0.6) 0%, transparent 60%);
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      padding: 16px 20px;
     }
     .mod-s15__wrapper {
-      max-width: 100%;
-      width: 100%;
-      height: 100%;
+      width: 90%;
+      height: 90%;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -190,7 +190,7 @@
       transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
     @media (max-width: 700px) {
-      .mod-s15 { padding: 6px 4px; }
+      .mod-s15__wrapper { width: 96%; height: 96%; }
       .mod-s15__header { padding: 10px 16px; }
       .mod-s15__viewer { padding: 8px 12px 0; }
       .mod-s15__frame-container { border-radius: 8px; }
